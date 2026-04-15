@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Биология: Строение уха | Внешнее, среднее, внутреннее | Правда / Ложь</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Roboto', 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #2c4f3b 0%, #1a3324 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .quiz-wrapper {
+            max-width: 950px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .quiz-card {
+            background: #fffef7;
+            border-radius: 2.2rem;
+            overflow: hidden;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4);
+        }
+
+        .quiz-header {
+            background: linear-gradient(135deg, #3b7a5c, #2a5a42);
+            padding: 1.4rem 2rem;
+            color: #fff8e7;
+            border-bottom: 3px solid #f2c94c;
+        }
+
+        .quiz-header h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+
+        .quiz-header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 0.3rem;
+        }
+
+        .score-progress {
+            background: #f2c94c;
+            color: #2a5a42;
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .quiz-body {
+            padding: 2rem 2rem 1.8rem;
+        }
+
+        .question-text {
+            font-size: 1.55rem;
+            font-weight: 600;
+            color: #2e3a2f;
+            line-height: 1.4;
+            margin-bottom: 1.8rem;
+            background: #f3efe6;
+            padding: 1.2rem 1.5rem;
+            border-radius: 1.8rem;
+            border-left: 8px solid #f2c94c;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .option {
+            background: white;
+            border-radius: 1.5rem;
+            border: 2px solid #e2dcd0;
+            transition: all 0.25s;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            min-width: 160px;
+            gap: 0.8rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .option.selectable:hover {
+            background: #fff5e6;
+            border-color: #f2c94c;
+            transform: translateY(-3px);
+        }
+
+        .option-letter {
+            font-weight: 800;
+            background: #e8e2d4;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            color: #3b7a5c;
+        }
+
+        .option-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2e3a2e;
+        }
+
+        .option.correct-highlight {
+            background: #d9f0dd;
+            border-color: #2a8745;
+        }
+        .option.wrong-highlight {
+            background: #ffe2db;
+            border-color: #d6452a;
+        }
+        .option.selected-highlight {
+            background: #f1e5d6;
+            border-color: #f2c94c;
+        }
+        .disabled-option {
+            pointer-events: none;
+        }
+
+        .feedback {
+            margin: 1rem 0;
+            padding: 1rem;
+            border-radius: 1.2rem;
+            font-weight: 500;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .feedback-correct {
+            background: #d9f0dd;
+            color: #1f6e3f;
+            border-left: 6px solid #2a8745;
+        }
+
+        .feedback-wrong {
+            background: #ffe2db;
+            color: #bc3f2a;
+            border-left: 6px solid #d6452a;
+        }
+
+        .explanation-box {
+            margin-top: 0.5rem;
+            padding: 0.8rem;
+            background: #f8f4ea;
+            border-radius: 1rem;
+            font-size: 0.95rem;
+            color: #4a5c4e;
+            border-left: 4px solid #f2c94c;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #3b7a5c;
+            border: none;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.7rem 1.8rem;
+            border-radius: 3rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+        button:disabled {
+            background: #9bc2b0;
+            cursor: not-allowed;
+        }
+
+        .btn-next {
+            background: #e6952e;
+        }
+
+        .btn-restart {
+            background: #5c6e5a;
+        }
+
+        .progress-info {
+            margin-top: 1.2rem;
+            font-size: 0.9rem;
+            color: #7a684a;
+            text-align: center;
+            background: #f3efdf;
+            padding: 0.5rem;
+            border-radius: 40px;
+        }
+
+        .final-list {
+            background: #faf6ea;
+            border-radius: 1.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            max-height: 460px;
+            overflow-y: auto;
+        }
+        .final-item {
+            padding: 0.7rem;
+            border-bottom: 1px solid #e2d8c8;
+        }
+
+        @media (max-width: 620px) {
+            .question-text { font-size: 1.25rem; }
+            .quiz-body { padding: 1.2rem; }
+            .option { padding: 0.7rem 1.2rem; min-width: 120px; }
+            .option-text { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper">
+    <div class="quiz-card">
+        <div class="quiz-header">
+            <h1>👂 Строение уха</h1>
+            <p>Внешнее · Среднее · Внутреннее ухо | Правда / Ложь | 9 класс</p>
+            <div class="score-progress" id="progressDisplay">Вопрос 1 из 16</div>
+        </div>
+        <div class="quiz-body" id="quizBody">
+            <!-- динамическое содержимое -->
+        </div>
+    </div>
+</div>
+
+<script>
+    // ======================= 16 утверждений по теме "Строение уха" =======================
+    const STATEMENTS = [
+        {
+            text: "Ушная раковина относится к наружному (внешнему) уху.",
+            correct: true,
+            explanation: "Да, наружное ухо состоит из ушной раковины и наружного слухового прохода. Ушная раковина улавливает звуковые волны."
+        },
+        {
+            text: "Барабанная перепонка находится во внутреннем ухе.",
+            correct: false,
+            explanation: "Барабанная перепонка — это граница между наружным и средним ухом. Она расположена в конце наружного слухового прохода и отделяет его от среднего уха."
+        },
+        {
+            text: "В среднем ухе находятся три слуховые косточки: молоточек, наковальня и стремечко.",
+            correct: true,
+            explanation: "Верно. Эти косточки передают колебания от барабанной перепонки к овальному окну внутреннего уха."
+        },
+        {
+            text: "Евстахиева труба соединяет среднее ухо с глоткой и нужна для выравнивания давления.",
+            correct: true,
+            explanation: "Да, евстахиева (слуховая) труба соединяет барабанную полость с носоглоткой, чтобы давление по обе стороны барабанной перепонки было одинаковым."
+        },
+        {
+            text: "Улитка — это часть среднего уха.",
+            correct: false,
+            explanation: "Улитка находится во внутреннем ухе. Она заполнена жидкостью и содержит слуховые рецепторы (волосковые клетки)."
+        },
+        {
+            text: "Внутреннее ухо отвечает не только за слух, но и за равновесие (вестибулярный аппарат).",
+            correct: true,
+            explanation: "Внутреннее ухо содержит улитку (слух) и вестибулярный аппарат (полукружные каналы, отолитовый аппарат), который отвечает за равновесие."
+        },
+        {
+            text: "Наружный слуховой проход заканчивается овальным окном.",
+            correct: false,
+            explanation: "Наружный слуховой проход заканчивается барабанной перепонкой. Овальное окно находится во внутреннем ухе и закрыто стремечком."
+        },
+        {
+            text: "Звуковые колебания в улитке передаются через жидкость (перилимфу и эндолимфу).",
+            correct: true,
+            explanation: "Да, внутри улитки находятся две жидкости, которые колеблются под действием движений стремечка у овального окна."
+        },
+        {
+            text: "Стремечко — самая маленькая косточка в теле человека.",
+            correct: true,
+            explanation: "Верно. Стремечко (stapes) — одна из трёх слуховых косточек, и она действительно является самой маленькой костью в скелете человека."
+        },
+        {
+            text: "При евстахиите (воспалении евстахиевой трубы) может нарушаться вентиляция среднего уха и возникать заложенность.",
+            correct: true,
+            explanation: "Да, при отёке евстахиевой трубы давление в барабанной полости не выравнивается, что приводит к ощущению заложенности уха."
+        },
+        {
+            text: "Волосковые клетки, преобразующие механические колебания в нервные импульсы, находятся в барабанной перепонке.",
+            correct: false,
+            explanation: "Волосковые клетки (рецепторы слуха) находятся в улитке внутреннего уха, в кортиевом органе. Барабанная перепонка только колеблется."
+        },
+        {
+            text: "Полукружные каналы — часть вестибулярного аппарата, они реагируют на повороты и ускорения головы.",
+            correct: true,
+            explanation: "Да, три полукружных канала расположены во внутреннем ухе и заполнены жидкостью; при движении головы жидкость смещается и раздражает рецепторы."
+        },
+        {
+            text: "Наружное ухо у человека неподвижно, в отличие от многих животных (кошки, собаки).",
+            correct: true,
+            explanation: "Верно. У человека ушные раковины почти неподвижны из-за слабо развитых мышц. Животные могут поворачивать уши для лучшего улавливания звука."
+        },
+        {
+            text: "Барабанная полость заполнена воздухом и соединяется с носоглоткой через евстахиеву трубу.",
+            correct: true,
+            explanation: "Да, среднее ухо — это воздушная полость. Евстахиева труба обеспечивает вентиляцию и дренаж барабанной полости."
+        },
+        {
+            text: "Перфорация (разрыв) барабанной перепонки всегда приводит к полной и необратимой глухоте.",
+            correct: false,
+            explanation: "Не всегда. Небольшие разрывы часто заживают самостоятельно, и слух восстанавливается. При больших повреждениях может потребоваться хирургическое лечение."
+        },
+        {
+            text: "Улитка получила своё название из-за спиральной формы, напоминающей раковину улитки.",
+            correct: true,
+            explanation: "Да, улитка внутреннего уха имеет 2,5–2,75 завитка и действительно напоминает раковину улитки, отсюда и название."
+        }
+    ];
+
+    const TOTAL = STATEMENTS.length;
+    let currentIndex = 0;
+    let userAnswers = new Array(TOTAL).fill(null);
+    let answerStatus = new Array(TOTAL).fill(false);
+    let answered = new Array(TOTAL).fill(false);
+    let quizFinished = false;
+
+    const quizBody = document.getElementById("quizBody");
+    const progressSpan = document.getElementById("progressDisplay");
+
+    function updateProgressUI() {
+        progressSpan.innerText = `Вопрос ${currentIndex+1} из ${TOTAL}`;
+    }
+
+    function onSelectOption(choice) {
+        if (answered[currentIndex] || quizFinished) return;
+        const isCorrect = (choice === STATEMENTS[currentIndex].correct);
+        userAnswers[currentIndex] = choice;
+        answerStatus[currentIndex] = isCorrect;
+        answered[currentIndex] = true;
+        renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+        const st = STATEMENTS[currentIndex];
+        const alreadyAnswered = answered[currentIndex];
+        const selectedVal = userAnswers[currentIndex];
+
+        const options = [
+            { label: "Правда", value: true },
+            { label: "Ложь", value: false }
+        ];
+
+        let optionsHtml = '';
+        options.forEach((opt, idx) => {
+            let additionalClasses = '';
+            const optValue = opt.value;
+            if (alreadyAnswered) {
+                const isCorrectAnswer = (optValue === st.correct);
+                if (isCorrectAnswer) additionalClasses = 'correct-highlight';
+                if (selectedVal === optValue && selectedVal !== null && selectedVal !== st.correct) {
+                    additionalClasses = 'wrong-highlight';
+                }
+                additionalClasses += ' disabled-option';
+            } else {
+                if (selectedVal === optValue) additionalClasses = 'selected-highlight';
+            }
+            const letter = idx === 0 ? 'А' : 'Б';
+            optionsHtml += `
+                <div class="option ${additionalClasses} selectable" data-opt-value="${optValue}">
+                    <div class="option-letter">${letter}</div>
+                    <div class="option-text">${opt.label}</div>
+                </div>
+            `;
+        });
+
+        let feedbackHtml = '';
+        if (alreadyAnswered) {
+            const isAnsCorrect = answerStatus[currentIndex];
+            const correctText = st.correct ? "Правда" : "Ложь";
+            feedbackHtml = `
+                <div class="feedback ${isAnsCorrect ? 'feedback-correct' : 'feedback-wrong'}">
+                    ${isAnsCorrect ? '✅ Верно!' : '❌ Неверно!'}
+                    <div class="explanation-box">
+                        📖 <strong>Пояснение:</strong> ${st.explanation}
+                    </div>
+                </div>
+            `;
+        }
+
+        const answeredCount = answered.filter(a => a === true).length;
+        const progressPercent = Math.round((answeredCount / TOTAL) * 100);
+
+        const isLastQuestion = (currentIndex === TOTAL - 1);
+        const nextBtnText = isLastQuestion ? '🏁 Завершить' : 'Следующий →';
+
+        const normalHtml = `
+            <div class="question-text">
+                ${currentIndex + 1}. ${escapeHtml(st.text)}
+            </div>
+            <div class="options-list">
+                ${optionsHtml}
+            </div>
+            ${feedbackHtml}
+            <div class="nav-buttons">
+                <button id="prevBtn" ${currentIndex === 0 ? 'disabled' : ''}>◀ Назад</button>
+                <button id="nextBtn" class="btn-next" ${!alreadyAnswered ? 'disabled' : ''}>${nextBtnText}</button>
+            </div>
+            <div class="progress-info">
+                📍 Вопрос ${currentIndex+1} из ${TOTAL} | Отвечено: ${answeredCount}/${TOTAL} (${progressPercent}%)
+            </div>
+        `;
+        quizBody.innerHTML = normalHtml;
+
+        if (!alreadyAnswered) {
+            document.querySelectorAll('.option.selectable').forEach(optDiv => {
+                const optValue = optDiv.dataset.optValue === 'true';
+                optDiv.addEventListener('click', () => {
+                    if (!answered[currentIndex] && !quizFinished) onSelectOption(optValue);
+                });
+            });
+        }
+
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                if (currentIndex > 0 && !quizFinished) {
+                    currentIndex--;
+                    renderCurrentQuestion();
+                    updateProgressUI();
+                }
+            });
+        }
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                if (!answered[currentIndex]) return;
+                if (isLastQuestion) {
+                    finishQuiz();
+                } else {
+                    if (currentIndex + 1 < TOTAL) {
+                        currentIndex++;
+                        renderCurrentQuestion();
+                        updateProgressUI();
+                    }
+                }
+            });
+        }
+        updateProgressUI();
+    }
+
+    function finishQuiz() {
+        quizFinished = true;
+        const correctTotal = answerStatus.filter(v => v === true).length;
+        const percentage = Math.round((correctTotal / TOTAL) * 100);
+        let gradeMsg = '';
+        if (percentage >= 85) gradeMsg = '🎉 Отлично! Вы прекрасно знаете строение уха!';
+        else if (percentage >= 65) gradeMsg = '👍 Хорошо! Повторите функции евстахиевой трубы и улитки.';
+        else gradeMsg = '📚 Попробуйте ещё раз. Внимательно читайте пояснения — они помогут запомнить.';
+
+        let allItemsHtml = '';
+        for (let i = 0; i < TOTAL; i++) {
+            const st = STATEMENTS[i];
+            const userChoice = userAnswers[i];
+            const isUserCorrect = answerStatus[i];
+            const correctText = st.correct ? "Правда" : "Ложь";
+            const userText = (userChoice === true ? "Правда" : (userChoice === false ? "Ложь" : "Нет ответа"));
+            allItemsHtml += `
+                <div class="final-item">
+                    <strong>${i+1}. ${escapeHtml(st.text)}</strong><br>
+                    <span style="color: ${isUserCorrect ? '#2a8745' : '#d6452a'};">
+                        ${isUserCorrect ? '✅ Верно' : '❌ Ошибка'}
+                    </span><br>
+                    <span>📖 Правильный ответ: ${correctText}</span><br>
+                    ${!isUserCorrect ? `<span>✏️ Ваш ответ: ${userText}</span><br>` : ''}
+                    <div class="explanation-box" style="margin-top: 0.5rem;">📖 ${st.explanation}</div>
+                </div>
+            `;
+        }
+
+        const finalHtml = `
+            <div class="question-text">📊 РЕЗУЛЬТАТ ВИКТОРИНЫ</div>
+            <div class="final-list" style="margin-bottom:1rem;">
+                <div style="background: #faf6ea; border-radius: 1rem; padding: 1rem; text-align: center; margin-bottom: 1rem;">
+                    <span style="font-size: 1.5rem; font-weight: 700;">${correctTotal} / ${TOTAL} (${percentage}%)</span>
+                    <p style="margin-top: 0.5rem;">${gradeMsg}</p>
+                </div>
+                ${allItemsHtml}
+            </div>
+            <div class="nav-buttons" style="justify-content: center;">
+                <button id="restartBtn" class="btn-restart">🔄 Пройти викторину заново</button>
+            </div>
+        `;
+        quizBody.innerHTML = finalHtml;
+        document.getElementById("restartBtn")?.addEventListener("click", () => restartQuiz());
+    }
+
+    function restartQuiz() {
+        currentIndex = 0;
+        userAnswers = new Array(TOTAL).fill(null);
+        answerStatus = new Array(TOTAL).fill(false);
+        answered = new Array(TOTAL).fill(false);
+        quizFinished = false;
+        renderCurrentQuestion();
+        updateProgressUI();
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    renderCurrentQuestion();
+    updateProgressUI();
+</script>
+</body>
+</html>
